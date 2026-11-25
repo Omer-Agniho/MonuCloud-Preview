@@ -191,6 +191,4 @@ Omer Agniho • Owner/Developer
 
 ---
 
-## “I’m currently looking for DevOps/Cloud roles—DM for a walkthrough.”
-
 Thanks for reading and contact me for any question
