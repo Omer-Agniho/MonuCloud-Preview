@@ -3,7 +3,6 @@ MonuCloud — Cloud Security Posture Management (Preview)
 _Lightweight CSPM with a React (Vite) SPA frontend, scheduled scans, External ID onboarding, and clear remediation guidance._
 
 This repository contains **non-executable preview code** and architecture docs for MonuCloud.
-The **live, working demo** is running at https://www.monucloud.com.
 
 What you'll find here:
 
@@ -15,7 +14,6 @@ What you'll find here:
 
 > For a walkthrough or a technical deep dive, DM me.
 
-[Live demo](https://www.monucloud.com)
 [Public preview repo](https://github.com/Satla-Mocha/MonuCloud-Preview)
 
 Overview:
