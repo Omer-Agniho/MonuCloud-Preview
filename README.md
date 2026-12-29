@@ -124,14 +124,6 @@ Checks Catalog (Public Subset):
 - AWS-006 (RDS, High): Publicly accessible DB instances.
 - AWS-007 (CloudWatch, Low): “Never expire” log retention.
 - AWS-008 (EBS, Medium): Unencrypted EBS volumes.
-- Full catalog available to trial users on request.
-
-Automated Remediation (Roadmap):
-
-- Approval-based, safe-mode first.
-- Dry-run → human approval → apply
-- Guardrails: scoped remediator role, allowlists, idempotent changes, audit log
-- Initial candidates: SG ingress tightening, S3 public access fixes, key rotation
 
 Data Model (Schema Summary):
 accounts: - id (PK, int) – internal - cloud (text) – e.g., AWS - account_id (text, indexed) – cloud’s account identifier - account_alias (text, nullable)
@@ -191,8 +183,7 @@ Deployment (as operated)
 •  The AWS account and hosted demo were shut down after validation to stop
   ongoing cloud charges. The setup is reproducible from the private codebase.
 
-Roadmap
-
+Roadmap:
 - Automated remediation is implemented for selected AWS findings, alongside
 remediation guidance and audit logging for every finding. Azure checks
 currently provide findings and guidance; automated remediation for Azure
