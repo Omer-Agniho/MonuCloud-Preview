@@ -23,8 +23,7 @@ What you'll find here:
 [Public preview repo](https://github.com/Satla-Mocha/MonuCloud-Preview)
 
 Overview:
-MonuCloud is a lightweight Cloud Security Posture Management (CSPM) project that helps teams continuously scan their cloud accounts, surface misconfigurations, and track fixes over time. It’s designed for DevOps/Cloud engineers and security-minded builders who want a clear, shippable baseline: scheduled scans, findings with evidence, and remediation guidance in a clean **React (Vite) SPA** UI. The MVP focuses on AWS today, with Azure and GCP checks on the roadmap next.
-
+MonuCloud is a lightweight Cloud Security Posture Management (CSPM) project that helps teams continuously scan their cloud accounts, surface misconfigurations, and track fixes over time. It’s designed for DevOps/Cloud engineers and security-minded builders who want a clear, shippable baseline: scheduled scans, findings with evidence, and remediation guidance in a clean **React (Vite) SPA** UI. 
 Key Features:
 
 1. React (Vite) SPA frontend with sortable/filterable findings and a multi-series “findings over time” chart.
@@ -39,7 +38,7 @@ Key Features:
 
 Architecture (High-level):
 MonuCloud consists of a React (Vite) SPA for the UI, a lightweight Flask API, a Celery worker for scheduled and on-demand scans, and a PostgreSQL database for users, connected AWS accounts, scans, resources, and findings (plus daily snapshots for charts).
-The web app handles auth and multi-tenant scoping, then enqueues scan jobs; the worker assumes a read-only cross-account IAM role in each connected account using STS AssumeRole with External ID, calls the relevant AWS service APIs (e.g., EC2, S3, IAM), evaluates rules, and upserts findings into Postgres idempotently. A small rules catalog defines severities/titles, while the worker streams evidence per resource and updates time-series counts. By default, everything runs in Docker; Celery can use Redis or RabbitMQ as the broker. The hosted demo enables a safe “demo mode” that loads sample data without touching real tenants.
+The web app handles auth and multi-tenant scoping, then enqueues scan jobs; the worker assumes a read-only cross-account IAM role in each connected account using STS AssumeRole with External ID, calls the relevant AWS service APIs (e.g., EC2, S3, IAM), evaluates rules, and upserts findings into Postgres idempotently. A small rules catalog defines severities/titles, while the worker streams evidence per resource and updates time-series counts. By default, everything runs in Docker; Celery can use Redis or RabbitMQ as the broker.
 
 Architecture Diagram:
 
@@ -198,9 +197,8 @@ Roadmap
 remediation guidance and audit logging for every finding. Azure checks
 currently provide findings and guidance; automated remediation for Azure
 and GCP checks are on the roadmap.
-- Azure + GCP checks.
+- GCP checks.
 - AI-assisted remediation text and step-by-step playbooks.
-- Org-level rollups and multi-account “scan all” button.
 
 Limitations:
 
