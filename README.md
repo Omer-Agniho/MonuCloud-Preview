@@ -1,8 +1,14 @@
 MonuCloud — Cloud Security Posture Management (Preview)
+ Python · Flask · React (Vite) · PostgreSQL · Redis/Celery · AWS (STS, IAM, EC2, S3, CloudTrail) · Docker · GitHub Actions.
 
 _Lightweight CSPM with a React (Vite) SPA frontend, scheduled scans, External ID onboarding, and clear remediation guidance._
 
-This repository contains **non-executable preview code** and architecture docs for MonuCloud.
+> **Status:** MonuCloud was built, deployed and operated on AWS as a working MVP.
+> The hosted demo is currently offline to avoid ongoing cloud costs.
+> This public repository is a preview: architecture, screenshots, demo video,
+> sample data, schema, checks catalog and redacted code excerpts.
+> The full codebase is kept private/local and is reproducible with Docker Compose.
+> For a technical walkthrough or a local demo, contact me.
 
 What you'll find here:
 
@@ -26,8 +32,10 @@ Key Features:
 3. Secure onboarding via AWS AssumeRole + External ID.
 4. Findings dashboard with filters (cloud, account, severity, rule, resource).
 5. Time-series charts (findings over time).
-6. Remediation guidance (built-in text). Automated remediation in progress.
-7. Postgres-backed storage model (scans, resources, findings)
+6.  Remediation guidance for every finding, with audit logging, plus
+   automated remediation for selected AWS findings.
+7.  Security checks for AWS and Azure accounts. GCP checks are on the roadmap.
+8. Postgres-backed storage model (scans, resources, findings)
 
 Architecture (High-level):
 MonuCloud consists of a React (Vite) SPA for the UI, a lightweight Flask API, a Celery worker for scheduled and on-demand scans, and a PostgreSQL database for users, connected AWS accounts, scans, resources, and findings (plus daily snapshots for charts).
@@ -76,6 +84,9 @@ sequenceDiagram
 
 Screenshots / Demo:
 
+- - Full Video, Scan and Resolve:
+  [Scan & Resolve](docs/screens/Scan.gif)
+  [Full Video](docs/screens/Scanning%20and%20resolving%20a%20misconfiguration.mp4)
 - “Connect AWS” screen:
   [Connect AWS](docs/screens/connect_aws.png)
 - “Run scan” + status toast:
@@ -86,21 +97,23 @@ Screenshots / Demo:
 - Findings table + detail panel:
   [Findings table](docs/screens/findings_table.png)
   [Findings chart](docs/screens/findings_chart.png)
-- Dashboard Overview, Scan and Resolve:
-  [Scan & Resolve](docs/screens/Scan.gif)
-  [Full Video](docs/screens/Scanning%20and%20resolving%20a%20misconfiguration.mp4)
 
-Quickstart:
+Demo
 
-- Open MonuCloud.com
-- Register -> Login
-- See demo with sample data
+The hosted demo is currently offline. The screenshots and full demo video above
+show the working system with sample data: connecting an AWS account, running a
+scan, reviewing findings and following remediation guidance.
 
-Connecting Your AWS Account (Production):
+I can run the full system locally with Docker Compose and walk through the
+architecture, scan flow and code on request.
 
-1. Create a cross-account role using our template (External ID required).
-2. Paste the Role ARN and External ID in the app.
-3. Run a scan and view findings.
+How AWS Onboarding Worked
+
+1.  The user created a read-only cross-account IAM role using a template
+   (External ID required).
+2.  The Role ARN and External ID were saved in MonuCloud.
+3.  The Celery worker assumed the role via AWS STS and ran read-only checks
+   against EC2, S3, IAM, CloudTrail and other services.
 
 Checks Catalog (Public Subset):
 
@@ -156,28 +169,42 @@ Data: PostgreSQL
 Cloud & SDKs: AWS, boto3
 Containers/CI: Docker, GitHub Actions
 
-Local Development:
+Code Availability
 
-- python -m venv .venv && source .venv/bin/activate
-- pip install -r requirements.txt
-- FLASK_APP=app.py flask run
+This preview repository is intentionally non-executable: it contains
+architecture documentation, screenshots, sample data, a public subset of the
+checks catalog and trimmed, redacted code excerpts. No production secrets are
+included.
 
-Deployment (Summary):
+The full codebase (Flask API, Celery worker, React frontend, Docker Compose
+setup and GitHub Actions CI/CD) is kept private/local. I am happy to do a
+technical walkthrough, share selected code excerpts, or run the system locally
+in an interview.
 
-- Docker images for API and worker.
-- Postgres as managed service or container.
-- Environment variables for DB URL, broker, and demo flags.
+Deployment (as operated)
+
+•  Docker images for the API and Celery worker, orchestrated with Docker Compose.
+•  PostgreSQL and Redis as containers/services.
+•  Caddy reverse proxy with HTTPS, Gunicorn for the Flask API.
+•  GitHub Actions CI/CD building images to GitHub Container Registry,
+  deploying to AWS via Systems Manager.
+•  Configuration through environment variables; no secrets in the repository.
+•  The AWS account and hosted demo were shut down after validation to stop
+  ongoing cloud charges. The setup is reproducible from the private codebase.
 
 Roadmap
 
-- Approval-based automated remediation (In Development).
+- Automated remediation is implemented for selected AWS findings, alongside
+remediation guidance and audit logging for every finding. Azure checks
+currently provide findings and guidance; automated remediation for Azure
+and GCP checks are on the roadmap.
 - Azure + GCP checks.
 - AI-assisted remediation text and step-by-step playbooks.
 - Org-level rollups and multi-account “scan all” button.
 
 Limitations:
 
-- MVP focuses on AWS; multi-cloud next.
+- The MVP scans AWS and Azure accounts today, with GCP checks on the roadmap.
 - Certain checks simplified for demo performance.
 
 License:
@@ -185,7 +212,7 @@ License:
 
 Contact:
 Omer Agniho • Owner/Developer
-[Email](omeragniho23@gmail.com) or [LinkedIn](https://www.linkedin.com/in/omer-agniho-34a922332/)
+[Email](mailto:omeragniho23@gmail.com) or [LinkedIn](https://www.linkedin.com/in/omer-agniho-34a922332)
 
 ---
 
